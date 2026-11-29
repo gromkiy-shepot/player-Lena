@@ -25,13 +25,13 @@
     }
 
     body {
-      min-height: 100vh;
+      min-height: 100dvh;
       background: var(--bg);
       color: var(--text);
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       display: flex;
       justify-content: center;
-      padding: 18px 14px 36px;
+      padding: 10px 12px 14px;
     }
 
     .player {
@@ -39,29 +39,29 @@
       max-width: 440px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 10px;
     }
 
     .spectrum-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px 14px 12px;
+      border-radius: 15px;
+      padding: 10px 12px 9px;
     }
 
     .spectrum-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 6px;
     }
 
     .spectrum-label {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 11px;
+      gap: 7px;
+      font-size: 10px;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -69,8 +69,8 @@
     }
 
     .dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 8px var(--accent);
@@ -80,9 +80,9 @@
       background: #13161b;
       color: #d6dbe3;
       border: 1px solid #262b35;
-      border-radius: 10px;
-      padding: 6px 12px;
-      font-size: 12px;
+      border-radius: 9px;
+      padding: 4px 10px;
+      font-size: 11px;
       font-weight: 500;
       cursor: pointer;
       transition: border-color 0.15s, color 0.15s, background 0.15s;
@@ -97,36 +97,39 @@
     canvas {
       display: block;
       width: 100%;
-      height: 148px;
-      border-radius: 10px;
+      height: 92px;
+      border-radius: 8px;
     }
 
     .track-meta {
-      padding: 2px 4px 0;
+      padding: 0 4px;
     }
 
     .track-title {
-      font-size: 30px;
-      line-height: 1.1;
+      font-size: 24px;
+      line-height: 1.12;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text);
-      margin-bottom: 8px;
+      margin-bottom: 4px;
       word-break: break-word;
     }
 
     .artist-name {
-      font-size: 16px;
+      font-size: 14px;
       font-weight: 500;
       color: var(--muted);
     }
 
     .status-note {
-      margin-top: 6px;
-      font-size: 12px;
+      margin-top: 3px;
+      font-size: 11px;
       color: var(--warn);
-      min-height: 16px;
       word-break: break-all;
+    }
+
+    .status-note:empty {
+      display: none;
     }
 
     .progress-wrap {
@@ -139,7 +142,7 @@
       background: #222630;
       border-radius: 999px;
       cursor: pointer;
-      margin-bottom: 8px;
+      margin-bottom: 5px;
     }
 
     .progress-fill {
@@ -166,7 +169,7 @@
     .time-row {
       display: flex;
       justify-content: space-between;
-      font-size: 12px;
+      font-size: 11px;
       font-variant-numeric: tabular-nums;
       color: var(--muted);
     }
@@ -175,17 +178,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 22px;
-      padding: 4px 0;
+      gap: 18px;
+      padding: 0;
     }
 
     .icon-btn {
       background: transparent;
       border: none;
       color: var(--muted);
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -200,9 +203,9 @@
     }
 
     .play-btn {
-      width: 68px;
-      height: 68px;
-      border-radius: 18px;
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
       border: none;
       background: var(--accent);
       color: #090a0c;
@@ -210,7 +213,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 10px 26px rgba(244, 163, 22, 0.25);
+      box-shadow: 0 8px 22px rgba(244, 163, 22, 0.25);
       transition: transform 0.12s, filter 0.15s;
     }
 
@@ -222,20 +225,20 @@
       transform: scale(0.96);
     }
 
-    /* Плейлист с полосой прокрутки */
+    /* Компактное окно списка треков с полосой прокрутки */
     .playlist {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      max-height: 316px;
+      gap: 7px;
+      max-height: 176px;
       overflow-y: auto;
-      padding-right: 6px;
+      padding-right: 5px;
       scrollbar-width: thin;
       scrollbar-color: #3a404c #0c0e12;
     }
 
     .playlist::-webkit-scrollbar {
-      width: 8px;
+      width: 7px;
     }
 
     .playlist::-webkit-scrollbar-track {
@@ -256,13 +259,13 @@
     .track-item {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 11px;
       width: 100%;
       text-align: left;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 13px 16px;
+      border-radius: 13px;
+      padding: 9px 12px;
       cursor: pointer;
       flex-shrink: 0;
       transition: background 0.15s, border-color 0.15s;
@@ -279,12 +282,12 @@
     }
 
     .track-num {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       background: #171a20;
       color: #9ba2b0;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -303,17 +306,17 @@
     }
 
     .track-item-title {
-      font-size: 17px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .track-item-sub {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
@@ -334,9 +337,10 @@
 
     .dedication {
       text-align: center;
-      font-size: 13px;
+      font-size: 12px;
+      line-height: 1.3;
       color: var(--muted);
-      padding-top: 6px;
+      padding-top: 2px;
       letter-spacing: 0.01em;
     }
   </style>
@@ -351,7 +355,7 @@
         </span>
         <button type="button" class="mode-btn" id="modeBtn">Режим: Столбцы</button>
       </div>
-      <canvas id="spectrumCanvas" width="824" height="296"></canvas>
+      <canvas id="spectrumCanvas" width="824" height="184"></canvas>
     </section>
 
     <section class="track-meta">
@@ -372,7 +376,7 @@
 
     <section class="controls">
       <button type="button" class="icon-btn" id="shuffleBtn" title="Перемешать" aria-label="Перемешать">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="16 3 21 3 21 8"></polyline>
           <line x1="4" y1="20" x2="21" y2="3"></line>
           <polyline points="21 16 21 21 16 21"></polyline>
@@ -382,25 +386,25 @@
       </button>
 
       <button type="button" class="icon-btn" id="prevBtn" title="Предыдущий" aria-label="Предыдущий трек">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
           <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"></path>
         </svg>
       </button>
 
       <button type="button" class="play-btn" id="playBtn" title="Воспроизвести / Пауза" aria-label="Воспроизвести или поставить на паузу">
-        <svg id="playIcon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <svg id="playIcon" width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
           <path d="M8 5v14l11-7z"></path>
         </svg>
       </button>
 
       <button type="button" class="icon-btn" id="nextBtn" title="Следующий" aria-label="Следующий трек">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
           <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"></path>
         </svg>
       </button>
 
       <button type="button" class="icon-btn" id="repeatBtn" title="Повтор" aria-label="Повтор">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="17 1 21 5 17 9"></polyline>
           <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
           <polyline points="7 23 3 19 7 15"></polyline>
@@ -603,8 +607,8 @@
           <span class="track-status">
             ${
               active
-                ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"></path></svg>`
-                : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>`
+                ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"></path></svg>`
+                : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>`
             }
           </span>
         `;
@@ -758,11 +762,11 @@
       if (mode === "Столбцы") {
         const gap = 7;
         const barW = (w - gap * (count - 1)) / count;
-        const bottomY = h - 18;
-        const maxH = h - 38;
+        const bottomY = h - 10;
+        const maxH = h - 22;
 
         for (let i = 0; i < count; i++) {
-          const bh = Math.max(8, levels[i] * maxH);
+          const bh = Math.max(6, levels[i] * maxH);
           const x = i * (barW + gap);
           const y = bottomY - bh;
 
@@ -778,32 +782,32 @@
       } else if (mode === "Точки") {
         const gap = 8;
         const stepX = (w - gap * (count - 1)) / count;
-        const bottomY = h - 22;
-        const radius = Math.max(3, Math.min(7, stepX * 0.38));
+        const bottomY = h - 12;
+        const radius = Math.max(3, Math.min(6, stepX * 0.36));
 
         for (let i = 0; i < count; i++) {
-          const rows = Math.max(1, Math.round(levels[i] * 11));
+          const rows = Math.max(1, Math.round(levels[i] * 7));
           const cx = i * (stepX + gap) + stepX / 2;
 
           for (let r = 0; r < rows; r++) {
-            const cy = bottomY - r * (radius * 2 + 4);
-            ctx.fillStyle = r > 7 ? "#fcd34d" : "#e89b14";
+            const cy = bottomY - r * (radius * 2 + 3);
+            ctx.fillStyle = r > 4 ? "#fcd34d" : "#e89b14";
             ctx.beginPath();
             ctx.arc(cx, cy, radius, 0, Math.PI * 2);
             ctx.fill();
           }
         }
       } else {
-        const midY = h * 0.54;
+        const midY = h * 0.52;
         ctx.strokeStyle = "#f4a316";
-        ctx.lineWidth = 4;
+        ctx.lineWidth = 3.5;
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
         ctx.beginPath();
 
         for (let i = 0; i < count; i++) {
           const x = (i / (count - 1)) * (w - 16) + 8;
-          const amp = (levels[i] - 0.1) * (h * 0.38);
+          const amp = (levels[i] - 0.1) * (h * 0.36);
           const dir = i % 2 === 0 ? 1 : -1;
           const y = midY + amp * dir;
           if (i === 0) ctx.moveTo(x, y);
