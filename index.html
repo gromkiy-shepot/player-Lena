@@ -31,7 +31,7 @@
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       display: flex;
       justify-content: center;
-      padding: 10px 12px 14px;
+      padding: 12px 14px 18px;
     }
 
     .player {
@@ -39,14 +39,14 @@
       max-width: 440px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .spectrum-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 10px 12px 9px;
+      border-radius: 16px;
+      padding: 11px 13px 10px;
     }
 
     .spectrum-top {
@@ -54,7 +54,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .spectrum-label {
@@ -81,7 +81,7 @@
       color: #d6dbe3;
       border: 1px solid #262b35;
       border-radius: 9px;
-      padding: 4px 10px;
+      padding: 5px 11px;
       font-size: 11px;
       font-weight: 500;
       cursor: pointer;
@@ -97,7 +97,7 @@
     canvas {
       display: block;
       width: 100%;
-      height: 92px;
+      height: 108px;
       border-radius: 8px;
     }
 
@@ -106,23 +106,23 @@
     }
 
     .track-title {
-      font-size: 24px;
+      font-size: 26px;
       line-height: 1.12;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       word-break: break-word;
     }
 
     .artist-name {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 500;
       color: var(--muted);
     }
 
     .status-note {
-      margin-top: 3px;
+      margin-top: 4px;
       font-size: 11px;
       color: var(--warn);
       word-break: break-all;
@@ -142,7 +142,7 @@
       background: #222630;
       border-radius: 999px;
       cursor: pointer;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .progress-fill {
@@ -178,16 +178,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 18px;
-      padding: 0;
+      gap: 20px;
+      padding: 2px 0;
     }
 
     .icon-btn {
       background: transparent;
       border: none;
       color: var(--muted);
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       display: inline-flex;
       align-items: center;
@@ -203,9 +203,9 @@
     }
 
     .play-btn {
-      width: 54px;
-      height: 54px;
-      border-radius: 15px;
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
       border: none;
       background: var(--accent);
       color: #090a0c;
@@ -213,7 +213,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(244, 163, 22, 0.25);
+      box-shadow: 0 9px 24px rgba(244, 163, 22, 0.25);
       transition: transform 0.12s, filter 0.15s;
     }
 
@@ -225,14 +225,14 @@
       transform: scale(0.96);
     }
 
-    /* Компактное окно списка треков с полосой прокрутки */
+    /* Окно плейлиста примерно на 5 треков с полосой прокрутки */
     .playlist {
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      max-height: 176px;
+      gap: 8px;
+      max-height: 295px;
       overflow-y: auto;
-      padding-right: 5px;
+      padding-right: 6px;
       scrollbar-width: thin;
       scrollbar-color: #3a404c #0c0e12;
     }
@@ -259,13 +259,13 @@
     .track-item {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       width: 100%;
       text-align: left;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 9px 12px;
+      border-radius: 14px;
+      padding: 10px 14px;
       cursor: pointer;
       flex-shrink: 0;
       transition: background 0.15s, border-color 0.15s;
@@ -282,8 +282,8 @@
     }
 
     .track-num {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       background: #171a20;
       color: #9ba2b0;
@@ -338,9 +338,9 @@
     .dedication {
       text-align: center;
       font-size: 12px;
-      line-height: 1.3;
+      line-height: 1.35;
       color: var(--muted);
-      padding-top: 2px;
+      padding-top: 4px;
       letter-spacing: 0.01em;
     }
   </style>
@@ -355,7 +355,7 @@
         </span>
         <button type="button" class="mode-btn" id="modeBtn">Режим: Столбцы</button>
       </div>
-      <canvas id="spectrumCanvas" width="824" height="184"></canvas>
+      <canvas id="spectrumCanvas" width="824" height="216"></canvas>
     </section>
 
     <section class="track-meta">
@@ -376,7 +376,7 @@
 
     <section class="controls">
       <button type="button" class="icon-btn" id="shuffleBtn" title="Перемешать" aria-label="Перемешать">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="16 3 21 3 21 8"></polyline>
           <line x1="4" y1="20" x2="21" y2="3"></line>
           <polyline points="21 16 21 21 16 21"></polyline>
@@ -386,25 +386,25 @@
       </button>
 
       <button type="button" class="icon-btn" id="prevBtn" title="Предыдущий" aria-label="Предыдущий трек">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
           <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"></path>
         </svg>
       </button>
 
       <button type="button" class="play-btn" id="playBtn" title="Воспроизвести / Пауза" aria-label="Воспроизвести или поставить на паузу">
-        <svg id="playIcon" width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+        <svg id="playIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
           <path d="M8 5v14l11-7z"></path>
         </svg>
       </button>
 
       <button type="button" class="icon-btn" id="nextBtn" title="Следующий" aria-label="Следующий трек">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
           <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"></path>
         </svg>
       </button>
 
       <button type="button" class="icon-btn" id="repeatBtn" title="Повтор" aria-label="Повтор">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="17 1 21 5 17 9"></polyline>
           <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
           <polyline points="7 23 3 19 7 15"></polyline>
@@ -607,8 +607,8 @@
           <span class="track-status">
             ${
               active
-                ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"></path></svg>`
-                : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>`
+                ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"></path></svg>`
+                : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>`
             }
           </span>
         `;
@@ -762,8 +762,8 @@
       if (mode === "Столбцы") {
         const gap = 7;
         const barW = (w - gap * (count - 1)) / count;
-        const bottomY = h - 10;
-        const maxH = h - 22;
+        const bottomY = h - 12;
+        const maxH = h - 26;
 
         for (let i = 0; i < count; i++) {
           const bh = Math.max(6, levels[i] * maxH);
@@ -782,16 +782,16 @@
       } else if (mode === "Точки") {
         const gap = 8;
         const stepX = (w - gap * (count - 1)) / count;
-        const bottomY = h - 12;
+        const bottomY = h - 14;
         const radius = Math.max(3, Math.min(6, stepX * 0.36));
 
         for (let i = 0; i < count; i++) {
-          const rows = Math.max(1, Math.round(levels[i] * 7));
+          const rows = Math.max(1, Math.round(levels[i] * 8));
           const cx = i * (stepX + gap) + stepX / 2;
 
           for (let r = 0; r < rows; r++) {
             const cy = bottomY - r * (radius * 2 + 3);
-            ctx.fillStyle = r > 4 ? "#fcd34d" : "#e89b14";
+            ctx.fillStyle = r > 5 ? "#fcd34d" : "#e89b14";
             ctx.beginPath();
             ctx.arc(cx, cy, radius, 0, Math.PI * 2);
             ctx.fill();
