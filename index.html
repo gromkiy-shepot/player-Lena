@@ -41,7 +41,6 @@
       gap: 16px;
     }
 
-    /* Блок спектра */
     .spectrum-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -101,14 +100,13 @@
       border-radius: 10px;
     }
 
-    /* Заголовок трека и артист */
     .track-meta {
       padding: 2px 4px 0;
     }
 
     .track-title {
-      font-size: 32px;
-      line-height: 1.08;
+      font-size: 30px;
+      line-height: 1.1;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text);
@@ -122,7 +120,6 @@
       color: var(--muted);
     }
 
-    /* Шкала прогресса */
     .progress-wrap {
       padding: 0 4px;
     }
@@ -165,7 +162,6 @@
       color: var(--muted);
     }
 
-    /* Кнопки управления */
     .controls {
       display: flex;
       align-items: center;
@@ -217,7 +213,6 @@
       transform: scale(0.96);
     }
 
-    /* Плейлист */
     .playlist {
       display: flex;
       flex-direction: column;
@@ -325,7 +320,7 @@
     </section>
 
     <section class="track-meta">
-      <h1 class="track-title" id="currentTitle">В жёлтом платье под яблоней</h1>
+      <h1 class="track-title" id="currentTitle">Ленка и велик</h1>
       <div class="artist-name" id="currentArtist">Громкий Шепот</div>
     </section>
 
@@ -385,55 +380,24 @@
 
   <script>
     const tracks = [
-      {
-        id: 1,
-        num: "01",
-        title: "Логика против Хаоса",
-        artist: "Громкий Шепот",
-        style: "Lo-Fi Hip-Hop",
-        bpm: 86,
-        duration: 18,
-        url: "./audio/logic-vs-chaos.mp3",
-        fallbackMode: false
-      },
-      {
-        id: 2,
-        num: "02",
-        title: "Ночные прогулки",
-        artist: "Громкий Шепот",
-        style: "Инди-Pop",
-        bpm: 94,
-        duration: 18,
-        url: "./audio/night-walks.mp3",
-        fallbackMode: false
-      },
-      {
-        id: 3,
-        num: "03",
-        title: "В жёлтом платье под яблоней",
-        artist: "Громкий Шепот",
-        style: "Reggae-Fusion",
-        bpm: 90,
-        duration: 18,
-        url: "./audio/yellow-dress.mp3",
-        fallbackMode: false
-      },
-      {
-        id: 4,
-        num: "04",
-        title: "Тепло момента",
-        artist: "Громкий Шепот",
-        style: "Rap-Core",
-        bpm: 102,
-        duration: 18,
-        url: "./audio/warmth-of-moment.mp3",
-        fallbackMode: false
-      }
+      { id: 1, num: "01", title: "Апрель взял выходной", artist: "Громкий Шепот", style: "Громкий Шепот", bpm: 90, duration: 18, url: "./audio/Апрель взял выходной.mp3", fallbackMode: false },
+      { id: 2, num: "02", title: "Блондинка мечта", artist: "Громкий Шепот", style: "Громкий Шепот", bpm: 90, duration: 18, url: "./audio/Блондинка мечта.mp3", fallbackMode: false },
+      { id: 3, num: "03", title: "Возвращайся в жизнь", artist: "Громкий Шепот", style: "Громкий Шепот", bpm: 90, duration: 18, url: "./audio/Возвращайся в жизнь.mp3", fallbackMode: false },
+      { id: 4, num: "04", title: "Колыбельная для Леночки", artist: "Громкий Шепот", style: "Громкий Шепот", bpm: 84, duration: 18, url: "./audio/Колыбельная для Леночки.mp3", fallbackMode: false },
+      { id: 5, num: "05", title: "Ленка и велик", artist: "Громкий Шепот", style: "Громкий Шепот", bpm: 92, duration: 18, url: "./audio/Ленка и велик.mp3", fallbackMode: false },
+      { id: 6, num: "06", title: "Ночное кольцо", artist: "Громкий Шепот", style: "Громкий Шепот", bpm: 88, duration: 18, url: "./audio/Ночное кольцо.mp3", fallbackMode: false },
+      { id: 7, num: "07", title: "Помада на губах", artist: "Громкий Шепот", style: "Громкий Шепот", bpm: 94, duration: 18, url: "./audio/Помада на губах.mp3", fallbackMode: false },
+      { id: 8, num: "08", title: "Посылка с озона)", artist: "Громкий Шепот", style: "Громкий Шепот", bpm: 90, duration: 18, url: "./audio/Посылка с озона).mp3", fallbackMode: false },
+      { id: 9, num: "09", title: "Скажи", artist: "Громкий Шепот", style: "Громкий Шепот", bpm: 90, duration: 18, url: "./audio/Скажи.mp3", fallbackMode: false },
+      { id: 10, num: "10", title: "Ты моя (дуэт)", artist: "Громкий Шепот", style: "Дуэт", bpm: 88, duration: 18, url: "./audio/Ты моя (дуэт).mp3", fallbackMode: false },
+      { id: 11, num: "11", title: "Ты моя (регги)", artist: "Громкий Шепот", style: "Reggae", bpm: 90, duration: 18, url: "./audio/Ты моя (регги).mp3", fallbackMode: false },
+      { id: 12, num: "12", title: "Фонари-Поцелуи", artist: "Громкий Шепот", style: "Громкий Шепот", bpm: 92, duration: 18, url: "./audio/Фонари-Поцелуи.mp3", fallbackMode: false },
+      { id: 13, num: "13", title: "Фото с цветами", artist: "Громкий Шепот", style: "Громкий Шепот", bpm: 88, duration: 18, url: "./audio/Фото с цветами.mp3", fallbackMode: false }
     ];
 
     const MODES = ["Столбцы", "Точки", "Волна"];
 
-    let currentIndex = 2; // 03 — В жёлтом платье под яблоней
+    let currentIndex = 4; // 05 — Ленка и велик
     let isPlaying = false;
     let isShuffle = false;
     let isRepeat = false;
@@ -549,7 +513,7 @@
         });
       }
 
-      audioEl.src = track.url;
+      audioEl.src = encodeURI(track.url);
       ensureAudioContext();
       if (!audioSourceNode) {
         audioSourceNode = audioCtx.createMediaElementSource(audioEl);
