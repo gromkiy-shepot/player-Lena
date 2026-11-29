@@ -15,6 +15,7 @@
       --accent-border: rgba(244, 163, 22, 0.48);
       --text: #f3f5f8;
       --muted: #8b929e;
+      --warn: #f87171;
     }
 
     * {
@@ -120,6 +121,14 @@
       color: var(--muted);
     }
 
+    .status-note {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--warn);
+      min-height: 16px;
+      word-break: break-all;
+    }
+
     .progress-wrap {
       padding: 0 4px;
     }
@@ -213,10 +222,35 @@
       transform: scale(0.96);
     }
 
+    /* Плейлист с полосой прокрутки */
     .playlist {
       display: flex;
       flex-direction: column;
       gap: 10px;
+      max-height: 316px;
+      overflow-y: auto;
+      padding-right: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: #3a404c #0c0e12;
+    }
+
+    .playlist::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .playlist::-webkit-scrollbar-track {
+      background: #0c0e12;
+      border-radius: 999px;
+    }
+
+    .playlist::-webkit-scrollbar-thumb {
+      background: #343a46;
+      border-radius: 999px;
+      border: 2px solid #0c0e12;
+    }
+
+    .playlist::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
     }
 
     .track-item {
@@ -230,6 +264,7 @@
       border-radius: 16px;
       padding: 13px 16px;
       cursor: pointer;
+      flex-shrink: 0;
       transition: background 0.15s, border-color 0.15s;
     }
 
@@ -322,6 +357,7 @@
     <section class="track-meta">
       <h1 class="track-title" id="currentTitle">Ленка и велик</h1>
       <div class="artist-name" id="currentArtist">Громкий Шепот</div>
+      <div class="status-note" id="statusNote"></div>
     </section>
 
     <section class="progress-wrap">
@@ -418,6 +454,7 @@
     const modeBtn = document.getElementById("modeBtn");
     const currentTitleEl = document.getElementById("currentTitle");
     const currentArtistEl = document.getElementById("currentArtist");
+    const statusNoteEl = document.getElementById("statusNote");
     const currentTimeEl = document.getElementById("currentTime");
     const totalTimeEl = document.getElementById("totalTime");
     const progressBar = document.getElementById("progressBar");
@@ -470,7 +507,7 @@
       osc.frequency.setValueAtTime(bassFreq, now);
 
       gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.07, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.06, now + 0.02);
       gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.24);
 
       osc.connect(gain);
@@ -501,11 +538,16 @@
           }
         });
         audioEl.addEventListener("loadedmetadata", () => {
+          const activeTrack = tracks[currentIndex];
+          if (!activeTrack.fallbackMode) {
+            statusNoteEl.textContent = "";
+          }
           syncTrackUI();
         });
         audioEl.addEventListener("error", () => {
           const activeTrack = tracks[currentIndex];
           activeTrack.fallbackMode = true;
+          statusNoteEl.textContent = `Файл не найден или не открывается: ${activeTrack.url} (включён демо-пульс)`;
           renderPlaylist();
           if (isPlaying) {
             startSynthLoop(activeTrack);
@@ -584,6 +626,11 @@
       const track = tracks[currentIndex];
       currentTitleEl.textContent = track.title;
       currentArtistEl.textContent = track.artist;
+      if (track.fallbackMode) {
+        statusNoteEl.textContent = `Файл не найден или не открывается: ${track.url} (включён демо-пульс)`;
+      } else {
+        statusNoteEl.textContent = "";
+      }
       totalTimeEl.textContent = formatTime(getActiveDuration());
       currentTimeEl.textContent = formatTime(getActiveElapsed());
       const pct = Math.min(100, (getActiveElapsed() / Math.max(1, getActiveDuration())) * 100);
@@ -610,8 +657,9 @@
       if (autoplay) {
         isPlaying = true;
         if (!track.fallbackMode) {
-          audioEl.play().catch(() => {
+          audioEl.play().catch((err) => {
             track.fallbackMode = true;
+            statusNoteEl.textContent = `Ошибка воспроизведения (${track.url}): ${err && err.message ? err.message : "демо-режим"}`;
             startSynthLoop(track);
             renderPlaylist();
           });
@@ -635,8 +683,9 @@
         isPlaying = true;
         if (!track.fallbackMode) {
           attachAudioFile(track);
-          audioEl.play().catch(() => {
+          audioEl.play().catch((err) => {
             track.fallbackMode = true;
+            statusNoteEl.textContent = `Ошибка воспроизведения (${track.url}): ${err && err.message ? err.message : "демо-режим"}`;
             startSynthLoop(track);
             renderPlaylist();
           });
